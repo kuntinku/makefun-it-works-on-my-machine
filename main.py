@@ -30,6 +30,15 @@ def main() -> int:
     if LINE != LINE.strip() or "\n" in LINE:
         print("entry must be a single non-empty line", file=sys.stderr)
         return 1
+    # The gate counts the file as written, trailing newline included,
+    # so the whole file must fit the 1-200 character window too.
+    if not 1 <= len(LINE) + 1 <= MAX_CHARS:
+        print(
+            f"entry file would be {len(LINE) + 1} characters with its "
+            f"newline, must be 1-{MAX_CHARS}",
+            file=sys.stderr,
+        )
+        return 1
 
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
